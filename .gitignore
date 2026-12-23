@@ -1,0 +1,13 @@
+.env
+.env.*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.xlsx
+*.zip
+indiamart-leads.json
+*-private/
+__pycache__/
+.venv/
+.vercel/
