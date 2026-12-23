@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enquiries | UniGen Exports</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="monogram" aria-hidden="true">U<span>G</span></span><div><strong><em>UniGen</em> Exports</strong><small>Global Trading Associates</small></div></div>
+  <button class="profile" id="profileButton" hidden><span class="avatar" id="profileInitials"></span><span id="profileName"></span><span aria-hidden="true">⌄</span></button>
+</header>
+<main id="auth" class="auth" hidden>
+  <section class="auth-card">
+    <span class="eyebrow">UNIGEN EXPORTS</span>
+    <h1 id="authTitle">Sign in</h1>
+    <p id="authIntro"></p>
+    <form id="authForm">
+      <label id="authNameRow">Full name<input name="name" maxlength="80" autocomplete="name"></label>
+      <label><span id="authIdentifierLabel">Work email</span><input type="email" name="email" required maxlength="254" autocomplete="username" placeholder="you@company.com"></label>
+      <label>Password<input type="password" name="password" required maxlength="256"></label>
+      <label id="inviteRow">Invitation code<input name="invite" maxlength="200" autocomplete="off"></label>
+      <label class="checkbox" id="sampleRow"><input name="sample" type="checkbox"> Add sample enquiries to explore the workspace</label>
+      <p class="error" id="authError" role="alert" hidden></p>
+      <button class="primary auth-submit" type="submit" id="authSubmit"></button>
+    </form>
+    <button class="link-button" id="authToggle"></button>
+  </section>
+</main>
+<main class="page" id="workspace" hidden>
+  <div class="page-heading">
+    <div><h1>Enquiries</h1><p>Track buyer requests and keep your team’s follow-ups in one place.</p></div>
+    <button class="primary add" id="addButton"><span aria-hidden="true">＋</span> Add enquiry</button>
+  </div>
+  <div class="board" id="board">
+    <aside class="overview" aria-label="Enquiry overview">
+      <div class="overview-header">
+        <div class="pane-title"><h2>Overview</h2><span class="counter" id="total"></span></div>
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="Search enquiries…" aria-label="Search enquiries"></label>
+        <div class="filters" aria-label="Filter enquiries by status">
+          <button type="button" class="selected" data-filter="All" aria-pressed="true">All</button><button type="button" data-filter="Active" aria-pressed="false">Active</button><button type="button" data-filter="Closed" aria-pressed="false">Closed</button>
+        </div>
+      </div>
+      <div class="list" id="list"></div>
+    </aside>
+    <section class="detail" aria-label="Selected enquiry">
+      <div class="empty" id="emptyDetail"><h2>Select an enquiry</h2><p>Open a buyer request to see its details and team notes.</p></div>
+      <div id="thread" hidden>
+        <div class="thread-header">
+          <button class="link-button back" id="backButton">← Overview</button>
+          <div class="thread-title">
+            <span class="company-icon" id="companyInitials"></span>
+            <div><span class="eyebrow" id="reference"></span><h2 id="company"></h2><p id="contact"></p></div>
+            <label class="status-control">Enquiry status
+              <select id="enquiryStatus">
+                <option value="Active">Active</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="thread-body">
+          <section class="requirement"><div class="section-heading requirement-heading"><h3>Buyer requirement</h3><button class="link-button" type="button" id="editButton">Edit details</button></div><p id="requirement"></p></section>
+          <section class="notes-section">
+            <div class="section-heading"><h3>Team notes</h3><span class="counter" id="noteCount"></span></div>
+            <form class="composer" id="noteForm">
+              <label for="noteBody">Add a note</label>
+              <textarea id="noteBody" rows="3" maxlength="5000" placeholder="Write an update for your team…" required></textarea>
+              <div class="composer-bottom"><span id="postingAs"></span><button class="primary" type="submit">Post note <span aria-hidden="true">↗</span></button></div>
+            </form>
+            <div id="notes" class="notes"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="enquiryDialog" aria-labelledby="enquiryDialogTitle">
+  <div class="dialog-header"><div><h2 id="enquiryDialogTitle"></h2><p id="enquiryDialogIntro"></p></div><button class="close" type="button" data-close aria-label="Close">×</button></div>
+  <form id="enquiryForm">
+    <div class="form-grid">
+      <label>Company name<input name="company" maxlength="200" required></label>
+      <label>Buyer name<input name="buyer" maxlength="200" required></label>
+      <label>Email<input type="email" name="email" maxlength="254" required></label>
+      <label>Phone<input type="tel" name="phone" maxlength="100"></label>
+      <label>City<input name="city" maxlength="200" required></label>
+      <label>Product name<input name="product" maxlength="200" required></label>
+      <label>Quantity<input name="quantity" maxlength="200" placeholder="e.g. 500 kg" required></label>
+    </div>
+    <label>Buyer requirement<textarea name="description" rows="4" maxlength="5000" placeholder="Add specifications, packaging, or delivery requirements…"></textarea></label>
+    <p class="error" id="enquiryError" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" class="secondary" data-close>Cancel</button><button type="submit" class="primary" id="enquirySubmit"></button></div>
+  </form>
+</dialog>
+<dialog id="profileDialog">
+  <div class="dialog-header"><div><h2>Your profile</h2><p>Your team sees this name on the notes you post.</p></div><button class="close" data-close aria-label="Close">×</button></div>
+  <form id="profileForm">
+    <label>Full name<input name="name" maxlength="80" required></label>
+    <label><span id="profileIdentifierLabel">Work email</span><input name="email" readonly></label>
+    <div class="dialog-actions"><button class="primary" type="submit">Save profile</button></div>
+  </form>
+  <section class="invitation" id="inviteSection" hidden>
+    <h3>Invite a teammate</h3><p>Create a single-use code that expires in seven days. Share it with your teammate so they can join the workspace.</p>
+    <button class="secondary" type="button" id="inviteButton">Generate invite code</button>
+    <label id="inviteOutputRow" hidden>Invitation code<input id="inviteOutput" readonly></label>
+  </section>
+  <p class="error" id="profileError" role="alert" hidden></p>
+  <div class="sign-out"><button class="link-button" id="signOut">Sign out</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
