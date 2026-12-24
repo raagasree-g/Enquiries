@@ -1,9 +1,1 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "functions": {
-    "vercel_app.py": {
-      "includeFiles": "{index.html,style.css,app.js}"
-    }
-  }
-}
+{"framework":"flask"}
